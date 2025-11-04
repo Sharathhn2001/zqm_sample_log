@@ -1,0 +1,14 @@
+/* Enter your custom styles here */
+.sapUiScrollable {
+    scrollbar-width: thin;       /* Firefox */
+}
+
+.sapUiScrollable::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.sapUiScrollable::-webkit-scrollbar-thumb {
+    background: #bfbfbf;
+    border-radius: 4px;
+}

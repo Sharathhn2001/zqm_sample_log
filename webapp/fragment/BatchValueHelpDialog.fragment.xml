@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="batchValueHelpDialog"
+        title="Select Batch"
+        search=".onBatchSearch"
+        confirm=".onBatchConfirm"
+        multiSelect="true"
+        growing="true"
+        items="{
+            path: 'BatchF4Model>/results',
+            sorter: { path: 'Charg' }
+        }">
+        <StandardListItem
+            title="{BatchF4Model>Charg}"
+            type="Active" />
+    </SelectDialog>
+</core:FragmentDefinition>

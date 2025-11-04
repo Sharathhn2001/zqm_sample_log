@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<SelectDialog
+		title="{i18n>SampleNumber}"
+		search="onSampleNumberSearch"
+		confirm="onSampleNumberConfirm"
+		cancel="onSampleNumberCancel"
+		multiSelect="true"
+		growing="true"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>nosampleNumberFoundMessage}"
+		items="{
+			path: 'SampleNumberF4Model>/results'
+		}">
+		<StandardListItem
+			title="{SampleNumberF4Model>Codedesc}"
+			type="Active" />
+	</SelectDialog>
+
+</core:FragmentDefinition>

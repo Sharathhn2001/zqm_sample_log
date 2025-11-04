@@ -1,0 +1,25 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="InspectionLotValueHelpDialog"
+        title="{i18n>Inspection Lot}"
+        noDataText="{i18n>NoInspectionLotFound}"
+        search=".onInspectionLotSearch"
+        confirm=".onInspectionLotConfirm"
+        cancel=".onInspectionLotCancel"
+        multiSelect="true"
+        rememberSelections="false"
+        growing="true"
+        busyIndicatorDelay="0"
+        items="{
+            path: 'InspectionLotF4Model>/results',
+            sorter: { path: 'Prueflos' }
+        }">
+
+        <StandardListItem
+            title="{InspectionLotF4Model>Prueflos}"
+            type="Active"
+            infoState="Information" />
+    </SelectDialog>
+</core:FragmentDefinition>

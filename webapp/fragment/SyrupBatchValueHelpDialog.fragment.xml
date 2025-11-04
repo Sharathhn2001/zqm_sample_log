@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="syrupBatchValueHelpDialog"
+        title="{i18n>SyrupBatch}"          
+        noDataText="{i18n>NoDataFound}"
+        search=".onSyrupBatchSearch"
+        confirm=".onSyrupBatchConfirm"
+        cancel=".onSyrupBatchCancel"
+        multiSelect="true"
+        rememberSelections="false"
+        growing="true"
+        busyIndicatorDelay="0"
+        items="{
+            path: 'SyrupBatchF4Model>/results',
+            sorter: { path: 'Batch' }
+        }">
+
+        <StandardListItem
+            title="{SyrupBatchF4Model>Codedesc}"
+            type="Active"
+            infoState="Information" />
+    </SelectDialog>
+
+</core:FragmentDefinition>

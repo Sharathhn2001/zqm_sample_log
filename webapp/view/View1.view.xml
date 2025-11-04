@@ -1,0 +1,420 @@
+<mvc:View
+    controllerName="com.monsterenergy.qm.zqmsamplelog.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:table="sap.ui.table"
+>
+    <f:DynamicPage
+        id="dynamicPage"
+        headerExpanded="true"
+    >
+        <f:header>
+            <f:DynamicPageHeader id="dynamicPageHeader">
+                <f:content>
+                    <fb:FilterBar
+                        id="filterbar"
+                        persistencyKey="myPersKey"
+                        useToolbar="false"
+                        search=".onSearch"
+                        reset=".onResetPress"
+                        filterChange=".onFilterChange"
+                        advancedMode="false"
+                    >
+                        <fb:filterGroupItems>
+                            <!-- PLANT -->
+                            <fb:FilterGroupItem
+                                id="plantFilterGroupItem"
+                                name="Werks"
+                                label="{i18n>Plant}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                mandatory="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="plantMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        change=".onPlantChange"
+                                        suggestionItems="{
+        path: 'PlantF4Model>/results',
+         sorter: { path: 'Werks' }
+    }"
+                                        valueHelpRequest=".onOpenDialogPlantValueHelpF4"
+                                        tokenUpdate=".onPlantTokenUpdate"
+                                        suggestionItemSelected=".onPlantSuggestionSelected"
+                                        liveChange=".onPlantInputLiveChange"
+                                    >
+                                        <core:ListItem
+                                            text="{PlantF4Model>Werks}"
+                                            additionalText="{PlantF4Model>Name1}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- MATERIAL -->
+                            <fb:FilterGroupItem
+                                id="materialFilterGroupItem"
+                                name="Matnr"
+                                label="{i18n>Material}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="materialMInput"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onOpenDialogMaterialValueHelpF4"
+                                        tokenUpdate=".onMaterialTokenUpdate"
+                                        showSuggestion="true"
+                                        suggestionItems="{
+        path: 'MaterialF4Model>/results',
+        sorter: { path: 'Matnr' }
+    }"
+                                    >
+                                        <core:ListItem
+                                            key="{MaterialF4Model>Matnr}"
+                                            text="{MaterialF4Model>Matnr}"
+                                            additionalText="{MaterialF4Model>Maktx}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- BATCH -->
+                            <fb:FilterGroupItem
+                                id="batchFilterGroupItem"
+                                name="Charg"
+                                label="{i18n>Batch}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="batchMInput"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onOpenDialogBatchValueHelpF4"
+                                        tokenUpdate=".onBatchTokenUpdate"
+                                        showSuggestion="true"
+                                        suggestionItems="{
+        path: 'BatchF4Model>/results',
+        sorter: { path: 'Charg' }
+    }"
+                                    >
+                                        <core:ListItem
+                                            key="{BatchF4Model>Charg}"
+                                            text="{BatchF4Model>Charg}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <!-- Inspection Lot -->
+                            <fb:FilterGroupItem
+                                id="inspectionlotFilterGroupItem"
+                                name="InspectionLot"
+                                label="{i18n>InspectionLot}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="inspectionlotMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        valueHelpRequest=".onOpenDialogInspectionLotValueHelpF4"
+                                        tokenUpdate=".onTokenUpdate"
+                                        suggestionItems="{
+                path: 'InspectionLotF4Model>/results',
+                sorter: { path: 'SBatch' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{InspectionLotF4Model>Prueflos}"
+                                            text="{InspectionLotF4Model>Prueflos}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <!-- FORMULA -->
+                            <fb:FilterGroupItem
+                                id="formulaFilterGroupItem"
+                                name="Zzhbcformula"
+                                label="{i18n>Formula}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="formulaMInput"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onOpenDialogFormulaValueHelpF4"
+                                        tokenUpdate=".onFormulaTokenUpdate"
+                                        showSuggestion="true"
+                                        suggestionItems="{
+                path: 'FormulaF4Model>/results',
+                sorter: { path: 'Zzhbcformula' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{FormulaF4Model>Zzhbcformula}"
+                                            text="{FormulaF4Model>Zzhbcformula}"
+                                            additionalText="{FormulaF4Model>Description}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- SYRUP BATCH -->
+                            <fb:FilterGroupItem
+                                id="syrupBatchFilterGroupItem"
+                                name="SyrupBatch"
+                                label="{i18n>SyrupBatch}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="syrupBatchMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        valueHelpRequest=".onSyrupBatchF4"
+                                        tokenUpdate=".onTokenUpdate"
+                                        suggestionItems="{
+                path: 'SyrupBatchF4Model>/results',
+                sorter: { path: 'Codedesc' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{SyrupBatchF4Model>Codedesc}"
+                                            text="{SyrupBatchF4Model>Codedesc}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- SAMPLE TYPE -->
+                            <fb:FilterGroupItem
+                                id="sampleTypeFilterGroupItem"
+                                name="SampleType"
+                                label="{i18n>SampleType}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="sampleTypeMInput"
+                                        showValueHelp="true"
+                                        valueHelpRequest="onSampleTypeF4"
+                                        tokenUpdate="onSampleTypeTokenUpdate"
+                                        showSuggestion="true"
+                                        suggestionItems="{
+                path: 'SampleTypeF4Model>/results',
+                sorter: { path: 'Codedesc' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{SampleTypeF4Model>Codedesc}"
+                                            text="{SampleTypeF4Model>Codedesc}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- SAMPLE NUMBER -->
+                            <fb:FilterGroupItem
+                                id="sampleNumberFilterGroupItem"
+                                name="SampleNumber"
+                                label="{i18n>SampleNumber}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="sampleNumberMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        valueHelpRequest=".onSampleNumberF4"
+                                        tokenUpdate=".onTokenUpdate"
+                                        suggestionItems="{
+                path: 'SampleNumberF4Model>/results',
+                sorter: { path: 'Codedesc' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{SampleNumberF4Model>Codedesc}"
+                                            text="{SampleNumberF4Model>Codedesc}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- MFG DATE -->
+                            <fb:FilterGroupItem
+                                id="dateFilterGroupItem"
+                                name="MfgDate"
+                                label="{i18n>MfgDate}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DateRangeSelection
+                                        id="dateRangeSelection"
+                                        change=".onDateChange"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+            
+                            <!-- ANALYST NAME -->
+                            <fb:FilterGroupItem
+                                id="analystNameFilterGroupItem"
+                                name="AnalystName"
+                                label="{i18n>AnalystName}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="analystNameMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        valueHelpRequest=".onAnalystNameF4"
+                                        tokenUpdate=".onAnalystNameTokenUpdate"
+                                        suggestionItems="{
+                path: 'AnalystNameF4Model>/results',
+                sorter: { path: 'Codedesc' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{AnalystNameF4Model>Codedesc}"
+                                            text="{AnalystNameF4Model>Codedesc}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="analysisDateFilterGroupItem"
+                                name="AnalysisDate"
+                                label="{i18n>AnalysisDate}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="analysisDateMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        valueHelpRequest="onAnalysisDateF4"
+                                        tokenUpdate="onAnalysisDateTokenUpdate"
+                                        suggestionItems="{
+                path: 'AnalysisDateF4Model>/results',
+                sorter: { path: 'Codedesc' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{AnalysisDateF4Model>Codedesc}"
+                                            text="{AnalysisDateF4Model>Codedesc}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- ARTWORK ID -->
+                            <fb:FilterGroupItem
+                                id="artworkIdFilterGroupItem"
+                                name="ArtworkID"
+                                label="{i18n>ArtworkID}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="artworkIdMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        valueHelpRequest=".onOpenDialogArtworkValueHelp"
+                                        tokenUpdate=".onArtworkTokenUpdate"
+                                        suggestionItems="{
+                path: 'ArtworkF4Model>/results',
+                sorter: { path: 'Codedesc' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{ArtworkF4Model>Codedesc}"
+                                            text="{ArtworkF4Model>Codedesc}"
+                                            additionalText="{ArtworkF4Model>Description}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- TIMESTAMP -->
+                            <fb:FilterGroupItem
+                                id="timestampFilterGroupItem"
+                                name="Timestamp"
+                                label="{i18n>Timestamp}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="timestampMInput"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        valueHelpRequest=".onTimestampF4"
+                                        tokenUpdate=".onTimestampTokenUpdate"
+                                        suggestionItems="{
+                path: 'TimestampF4Model>/results',
+                sorter: { path: 'Codedesc' }
+            }"
+                                    >
+                                        <core:ListItem
+                                            key="{TimestampF4Model>Codedesc}"
+                                            text="{TimestampF4Model>Codedesc}"
+                                        />
+                                    </MultiInput>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <VBox class="sapUiSmallMargin">
+                <Toolbar>
+                    <Title
+                        text="SampleLogReport"
+                        level="H3"
+                    />
+                    <ToolbarSpacer />
+                    <Toolbar>
+                        <Button
+                            text="{i18n>ExportAll}"
+                            icon="sap-icon://excel-attachment"
+                            press=".onExportAll"
+                            type="Emphasized"
+                        />
+                        <Button
+                            id="buttonExportSelected"
+                             text="{i18n>ExportSelectedColumns}"
+                            icon="sap-icon://multi-select"
+                            press=".onOpenColumnSelector"
+                            type="Transparent"
+                        />
+                    </Toolbar>
+                </Toolbar>
+               
+                    <table:Table
+                        id="dynamicTable"
+                        width="100%"
+                        class="sapUiSmallMarginTop"
+                    />
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

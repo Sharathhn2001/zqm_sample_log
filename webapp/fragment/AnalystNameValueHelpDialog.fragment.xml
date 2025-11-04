@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        id="analystNameValueHelpDialog"
+        title="{i18n>AnalystName}"
+        noDataText="{i18n>NoDataFound}"
+        search=".onAnalystNameSearch"
+        confirm=".onAnalystNameConfirm"
+        cancel=".onAnalystNameCancel"
+        multiSelect="true"
+        rememberSelections="false"
+        growing="true"
+        busyIndicatorDelay="0"
+        items="{
+            path: 'AnalystNameF4Model>/results',
+            sorter: { path: 'Codedesc' }
+        }"
+    >
+        <StandardListItem
+            title="{AnalystNameF4Model>Codedesc}"
+            type="Active"
+        />
+    </SelectDialog>
+
+</core:FragmentDefinition>

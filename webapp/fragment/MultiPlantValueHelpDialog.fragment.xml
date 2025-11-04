@@ -1,0 +1,24 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="plantValueHelpDialog"
+        title="{i18n>Plant}"
+        noDataText="{i18n>NoPlantFound}"
+        search=".onPlantSearch"
+        confirm=".onPlantConfirm"
+        cancel=".onPlantCancel"
+        multiSelect="true"
+        rememberSelections="false"
+        growing="true"
+        busyIndicatorDelay="0"
+        items="{
+            path: 'PlantF4Model>/results',
+            sorter: { path: 'Werks' }
+        }">
+        <StandardListItem
+            title="{PlantF4Model>Werks}"
+            description="{PlantF4Model>Name1}"
+            type="Active"
+            info="{PlantF4Model>Region}"
+            infoState="Information" />
+    </SelectDialog>
+</core:FragmentDefinition>

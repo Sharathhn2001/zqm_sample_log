@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<SelectDialog
+		title="{i18n>ArtworkID}"
+		search="onArtworkSearch"
+		confirm="onArtworkConfirm"
+		cancel="onArtworkCancel"
+		noDataText="{i18n>noArtworkFoundMessage}"
+		multiSelect="true"
+		growing="true"
+		busyIndicatorDelay="0"
+		items="{
+			path: 'ArtworkF4Model>/results'
+		}">
+		<StandardListItem
+			title="{ArtworkF4Model>Codedesc}"
+			type="Active" />
+	</SelectDialog>
+
+</core:FragmentDefinition>

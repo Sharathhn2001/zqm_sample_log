@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="timestampValueHelpDialog"
+        title="{i18n>Timestamp}"
+        noDataText="{i18n>NoDataFound}"
+        search=".onTimestampSearch"
+        confirm=".onTimestampConfirm"
+        cancel=".onTimestampCancel"
+        multiSelect="true"
+        rememberSelections="false"
+        growing="true"
+        busyIndicatorDelay="0"
+        items="{
+            path: 'TimestampF4Model>/results',
+            sorter: { path: 'Codedesc' }
+        }">
+
+        <StandardListItem
+            title="{TimestampF4Model>Codedesc}"
+            type="Active"
+            infoState="Information" />
+    </SelectDialog>
+
+</core:FragmentDefinition>
